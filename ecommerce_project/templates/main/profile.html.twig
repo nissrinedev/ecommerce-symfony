@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - Notre Boutique{% endblock %}
+
+{% block body %}
+    <!-- Profile Section -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <img src="{{ asset('profile.png') }}" class="rounded-circle mb-3" alt="User Avatar" width="150" height="150">
+                        <h5 class="card-title">{{ user.fullName ?? 'Utilisateur' }}</h5>
+                        <p class="text-muted">{{ user.email }}</p>
+                        <hr>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#profile" class="text-decoration-none">Informations du Profil</a></li>
+                            <li class="mb-2"><a href="#orders" class="text-decoration-none">Mes Commandes</a></li>
+                            <li class="mb-2"><a href="#" class="text-decoration-none">Paramètres</a></li>
+                            <li class="mb-2"><a href="{{ path('app_logout') }}" class="text-decoration-none text-danger">Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <!-- Profile Information -->
+                <div class="card mb-4" id="profile">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Informations du Profil</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Nom Complet :</label>
+                                <p>Jean Dupont</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Email :</label>
+                                <p>jean.dupont@email.com</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Téléphone :</label>
+                                <p>+33 1 23 45 67 89</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Membre depuis :</label>
+                                <p>15 Janvier 2024</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label class="fw-bold">Adresse de livraison :</label>
+                                <p>123 Rue de Paris, Apt 4B<br>75001 Paris<br>France</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-primary">Modifier le Profil</button>
+                    </div>
+                </div>
+
+                <!-- Order History -->
+                <div class="card" id="orders">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Historique des Commandes</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Order 1 -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h6 class="card-title">Commande #ORD-2024-001</h6>
+                                        <p class="text-muted mb-2">Passée le : 10 Février 2024</p>
+                                        <p class="mb-1"><strong>Articles :</strong> Écouteurs sans fil, Haut-parleur Bluetooth</p>
+                                        <p class="mb-0"><strong>Total :</strong> 139.98 €</p>
+                                    </div>
+                                    <div class="col-md-4 text-md-end">
+                                        <span class="badge bg-success mb-2">Livré</span>
+                                        <br>
+                                        <a href="#" class="btn btn-sm btn-outline-primary mt-2">Détails</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination -->
+                        <nav aria-label="Order pagination">
+                            <ul class="pagination justify-content-center mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Suivant</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

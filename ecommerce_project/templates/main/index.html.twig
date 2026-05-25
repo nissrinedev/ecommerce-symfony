@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Notre Boutique{% endblock %}
+
+{% block body %}
+    <!-- Products Section -->
+    <div class="container my-5">
+        <h1 class="mb-4">Nos Produits</h1>
+        
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="{{ asset(product.image) }}" class="card-img-top" alt="{{ product.name }}">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">{{ product.category.name }}</span>
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text fw-bold text-success">{{ product.price }} €</p>
+                            <div class="d-flex justify-content-between">
+                                <a href="{{ path('app_product_details', {id: product.id}) }}" class="btn btn-sm btn-outline-secondary">Détails</a>
+                                <a href="{{ path('cart_add', {id: product.id}) }}" class="btn btn-sm btn-primary">Ajouter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <p class="text-center">Aucun produit trouvé.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
